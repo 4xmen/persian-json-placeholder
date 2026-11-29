@@ -22,11 +22,21 @@ pub fn api_routes(_app_state: AppState) -> BuiltRoutes<AppState> {
                 users.prefix("/users").name("users");
                 users.get("", user_controller::index).name("index");
                 users.get("/{id}", user_controller::show).name("show");
+                users.any("/create", user_controller::create).name("create");
+                users.any("/update", user_controller::update).name("update");
+                users
+                    .get("/destroy/{id}", user_controller::destroy)
+                    .name("destroy");
             });
             v1.group(|posts| {
                 posts.prefix("/posts").name("posts");
                 posts.get("", post_controller::index).name("index");
                 posts.get("/{slug}", post_controller::show).name("show");
+                posts.any("/create", post_controller::create).name("create");
+                posts.any("/update", post_controller::update).name("update");
+                posts
+                    .get("/destroy/{id}", post_controller::destroy)
+                    .name("destroy");
             });
             v1.group(|products| {
                 products.prefix("/products").name("products");
@@ -34,16 +44,35 @@ pub fn api_routes(_app_state: AppState) -> BuiltRoutes<AppState> {
                 products
                     .get("/{slug}", product_controller::show)
                     .name("show");
+                products
+                    .any("/create", product_controller::create)
+                    .name("create");
+                products
+                    .any("/update", product_controller::update)
+                    .name("update");
+                products
+                    .get("/destroy/{id}", product_controller::destroy)
+                    .name("destroy");
             });
             v1.group(|todos| {
                 todos.prefix("/todos").name("todos");
                 todos.get("", todo_controller::index).name("index");
-                // todos.get("/{id}", todo_controller::show).name("show");
+                todos.any("/create", todo_controller::create).name("create");
+                todos.any("/update", todo_controller::update).name("update");
+                todos
+                    .get("/destroy/{id}", todo_controller::destroy)
+                    .name("destroy");
             });
             v1.group(|cats| {
                 cats.prefix("/categories").name("categories");
                 cats.get("", category_controller::index).name("index");
                 cats.get("/{slug}", category_controller::show).name("show");
+                cats.any("/create", category_controller::create)
+                    .name("create");
+                cats.any("/update", category_controller::update)
+                    .name("update");
+                cats.get("/destroy/{id}", category_controller::destroy)
+                    .name("destroy");
             });
             v1.post("register", register).name("register");
         })
