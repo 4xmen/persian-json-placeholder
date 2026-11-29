@@ -6,6 +6,7 @@ use axum::{
     middleware::Next,
     response::{Html, IntoResponse, Response},
 };
+use axum::http::header;
 use minijinja::context;
 
 pub async fn error_pages_middleware(
@@ -17,8 +18,19 @@ pub async fn error_pages_middleware(
 
     let status = response.status();
 
-    // Only handle error status codes
-    if status.is_success() || status.is_redirection() {
+    // // Only handle error status codes
+    // if status.is_success() || status.is_redirection() {
+    //     return response;
+    // }
+
+    // -------------------------------------------------------
+    // Important: If the response is already JSON → leave it alone
+    // This protects all your API endpoints (422, 400, 401, ...)
+    // -------------------------------------------------------
+    if let Some(content_type) = response.headers().get(header::CONTENT_TYPE)
+        && let Ok(ct) = content_type.to_str()
+        && ct.contains("application/json")
+    {
         return response;
     }
 
